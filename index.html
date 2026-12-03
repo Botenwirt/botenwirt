@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Botenwirt - Restaurant Hinterthal</title>
+    <meta name="description" content="Restaurant Botenwirt in Hinterthal (Maria Alm): Wirtshausküche, Pizza und Burger. Saisoneröffnung am 11. Dezember. Weihnachtsente auf Vorbestellung.">
     <style>
         :root {
             --brown-dark: #1e2a23;
@@ -465,6 +466,38 @@
         .bg-white { background: var(--white); }
         .section-wrapper { padding: 3rem 0; }
         .section-wrapper.alt { background: var(--cream-dark); }
+
+        /* NEU: Ergänzungen (Dezember) – bestehendes Design bleibt unverändert */
+        .menu-item.recommended { border-left: 3px solid var(--gold); padding-left: 0.8rem; }
+        .recommend-tag { display: block; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brown-mid); margin-bottom: 0.15rem; }
+        .menu-option { margin-top: 0.25rem; padding-left: 0.8rem; }
+        .menu-option .menu-item-desc { margin-top: 0; }
+        .menu-copy { font-size: 0.85rem; color: #4a5f52; line-height: 1.6; margin-bottom: 1.2rem; }
+        .menu-legend { font-size: 0.72rem; }
+        .menu-legend .vegan-badge { margin-left: 0; }
+
+        .ente-card { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; background: var(--white); border: 1px solid var(--cream-dark); border-top: 3px solid var(--gold); }
+        .ente-img { display: block; width: 100%; height: auto; }
+        .ente-body { padding: 2rem 2.2rem; text-align: left; }
+        .ente-kicker { font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brown-light); margin-bottom: 0.4rem; }
+        .ente-title { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: normal; letter-spacing: 0.08em; color: var(--brown-dark); margin-bottom: 0.8rem; }
+        .ente-body p { font-size: 0.92rem; line-height: 1.7; color: #2e4a38; margin-bottom: 0.9rem; }
+        .ente-body .ente-price { display: inline-block; background: var(--cream); border-left: 3px solid var(--gold); padding: 0.4rem 0.9rem; font-weight: bold; color: var(--brown-dark); }
+        .ente-body .ente-note { background: var(--cream); padding: 0.8rem 1rem; font-size: 0.85rem; }
+        .ente-body .ente-phone { margin: 0.8rem 0 0; font-size: 0.85rem; }
+        .ente-body .ente-phone a { color: var(--brown-mid); text-decoration: none; }
+        @media (max-width: 700px) {
+            .ente-card { grid-template-columns: 1fr; }
+            .ente-body { padding: 1.5rem; }
+        }
+        /* Sprachumschalter: bei EN soll der deutsche Text verschwinden (bisher wurden beide Sprachen gezeigt) */
+        .lang-de:not(.active), .lang-inline-de:not(.active) { display: none; }
+
+        /* Handy: Titel "BOTENWIRT" lief über den Rand (seitliches Scrollen) */
+        @media (max-width: 500px) {
+            .hero h1 { letter-spacing: 0.14em; font-size: 2.6rem; }
+            .header-logo { letter-spacing: 0.18em; }
+        }
     </style>
 </head>
 <body>
@@ -476,7 +509,7 @@
         <div class="header-right">
             <nav>
                 <a href="#speisekarte"><span class="lang-inline-de active">Speisekarte</span><span class="lang-inline-en">Menu</span></a>
-                <a href="#zeiten" style="display:none;"><span class="lang-inline-de active">Zeiten</span><span class="lang-inline-en">Hours</span></a>
+                <a href="#zeiten"><span class="lang-inline-de active">Zeiten</span><span class="lang-inline-en">Hours</span></a>
                 <a href="#events" style="display:none;">Events</a>
                 <a href="#kontakt"><span class="lang-inline-de active">Kontakt</span><span class="lang-inline-en">Contact</span></a>
             </nav>
@@ -504,358 +537,18 @@
     </div>
 </div>
 
-<!-- ZWISCHENSAISON -->
-<!-- Saison-Banner: visible in menu.json umschalten -->
-<div style="display:none; background: var(--brown-dark); border-bottom: 3px solid var(--gold); padding: 1.5rem; text-align: center;">
+<!-- SAISONERÖFFNUNG -->
+<div style="background: var(--brown-dark); border-bottom: 3px solid var(--gold); padding: 1.5rem; text-align: center;">
     <p style="font-size: 1.05rem; line-height: 1.8; color: var(--cream); font-style: italic; max-width: 700px; margin: 0 auto;">
-        🌿&nbsp;
-        <span class="lang-inline-de active">Der Botenwirt verabschiedet sich in die Zwischensaison und freuen uns, euch im Mai wieder bei uns begrüßen zu dürfen.</span><span class="lang-inline-en">Der Botenwirt is heading into the off-season and we look forward to welcoming you back in May.</span>
-        &nbsp;🌿
+        ❄️&nbsp;
+        <span class="lang-inline-de active">Saisoneröffnung am Freitag, 11. Dezember – wir freuen uns auf euren Besuch!</span>
+        <span class="lang-inline-en">Season opening on Friday, 11 December – we look forward to seeing you!</span>
+        &nbsp;❄️
     </p>
 </div>
 
-<!-- SPEISEKARTE -->
-<div class="section-wrapper" id="speisekarte">
+<!-- WEIHNACHTSENTE -->
+<div class="section-wrapper alt" id="weihnachtsente">
     <section>
-        <h2 class="section-title">
-            <span class="lang-inline-de active">Speisekarte</span>
-            <span class="lang-inline-en">Menu</span>
-        </h2>
-        <div class="section-divider"></div>
-
-                <div class="menu-section">
-            <h3 class="menu-category-title"><span class="lang-inline-de active">Vorspeisen & Suppen</span><span class="lang-inline-en">Starters & Soups</span></h3>
-            <div class="menu-columns">
-                <div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">
-                            <span class="menu-item-name">Beef Tatar</span>
-                            <span class="menu-item-price"><span class="lang-inline-de active">18 Klein | 23 Groß</span><span class="lang-inline-en">18 Small | 23 Large</span></span>
-                        </div>
-                        <p class="menu-item-desc"><span class="lang-inline-de active">Fein Garniert, Toast & Butter</span><span class="lang-inline-en">Finely garnished, toast & butter</span></p>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">
-                            <span class="menu-item-name">Hummus & Falafel
-                                <span class="vegan-badge">VEGAN</span></span>
-                            <span class="menu-item-price">€ 15</span>
-                        </div>
-                        <p class="menu-item-desc"><span class="lang-inline-de active">Honig-Chilli Nüsse</span><span class="lang-inline-en">Honey-chilli nuts</span></p>
-                    </div>
-                </div>
-                <div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">
-                            <span class="menu-item-name"><span class="lang-inline-de active">Kräftige Rindsuppe</span><span class="lang-inline-en">Hearty Beef Soup</span></span>
-                        </div>
-                        <p class="menu-item-desc"><span class="lang-inline-de active">Karotten & Suppengrün</span><span class="lang-inline-en">Carrots & soup vegetables</span></p>
-                        <p class="menu-item-desc" style="margin-top:0.4rem;"><span class="lang-inline-de active">mit Frittaten <strong style="color:var(--brown-mid)">€ 6</strong> &nbsp;|&nbsp; mit Kaspressknödel <strong style="color:var(--brown-mid)">€ 8</strong></span><span class="lang-inline-en">with pancake strips <strong style="color:var(--brown-mid)">€ 6</strong> &nbsp;|&nbsp; with cheese dumplings <strong style="color:var(--brown-mid)">€ 8</strong></span></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="menu-section">
-            <h3 class="menu-category-title"><span class="lang-inline-de active">Hauptspeise</span><span class="lang-inline-en">Main Courses</span></h3>
-            <div class="menu-columns">
-                <div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">
-                            <span class="menu-item-name"><span class="lang-inline-de active">Wiener Schnitzel vom Schwein</span><span class="lang-inline-en">Wiener Schnitzel (Pork)</span></span>
-                            <span class="menu-item-price">€ 19</span>
-                        </div>
-                        <p class="menu-item-desc"><span class="lang-inline-de active">Petersilien-Kartoffeln oder Pommes, Preiselbeeren</span><span class="lang-inline-en">Parsley potatoes or fries, cranberries</span></p>
-                    </div>
-                    <div class="menu-item" style="margin-top:1rem; padding-top:1rem; border-top:1px solid var(--cream-dark);">
-                        <p class="menu-item-name" style="font-style:italic; margin-bottom:0.5rem;">Schnitzel Upgrade</p>
-                        <p class="menu-item-desc"><span class="lang-inline-de active">+ Portion Eierschwammerlsauce <strong style="color:var(--brown-mid)">€ 7</strong></span><span class="lang-inline-en">+ Portion of chanterelle sauce <strong style="color:var(--brown-mid)">€ 7</strong></span></p>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">
-                            <span class="menu-item-name"><span class="lang-inline-de active">Cordon Bleu vom Schwein</span><span class="lang-inline-en">Cordon Bleu (Pork)</span></span>
-                            <span class="menu-item-price">€ 22</span>
-                        </div>
-                        <p class="menu-item-desc"><span class="lang-inline-de active">Petersilien-Kartoffeln oder Pommes, Preiselbeeren</span><span class="lang-inline-en">Parsley potatoes or fries, cranberries</span></p>
-                    </div>
-                </div>
-                <div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">
-                            <span class="menu-item-name">Currywurst "BTW-Style"</span>
-                            <span class="menu-item-price">€ 14</span>
-                        </div>
-                        <p class="menu-item-desc"><span class="lang-inline-de active">Hausgemachte Currysauce, Röstzwiebel, Pommes</span><span class="lang-inline-en">Homemade curry sauce, roasted onions, fries</span></p>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">
-                            <span class="menu-item-name"><span class="lang-inline-de active">Frische Eierschwammerl mit Rahmsauce & Kräutern</span><span class="lang-inline-en">Fresh Chanterelles with Cream Sauce & Herbs</span>
-                                <span class="vegan-badge" style="background:var(--green)">VEG</span></span>
-                            <span class="menu-item-price">€ 20</span>
-                        </div>
-                        <p class="menu-item-desc"><span class="lang-inline-de active">mit Semmelknödel oder mit Pasta</span><span class="lang-inline-en">with bread dumpling or pasta</span></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="menu-section">
-            <h3 class="menu-category-title">Botenwirt Burger</h3>
-            <div class="menu-columns">
-                <div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">
-                            <span class="menu-item-name">"BTW"-Burger</span>
-                        </div>
-                        <p class="menu-item-desc"><span class="lang-inline-de active">Blattsalat, Tomate, Zwiebel, Pickles, Käse, Burgersauce, Brioche Bun</span><span class="lang-inline-en">Leaf salad, tomato, onion, pickles, cheese, burger sauce, brioche bun</span></p>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">
-                            <span class="menu-item-name"><span class="lang-inline-de active">"BTW"-Burger mit Pinzgauer Beef</span><span class="lang-inline-en">"BTW"-Burger with Pinzgauer Beef</span></span>
-                            <span class="menu-item-price">€ 21</span>
-                        </div>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">
-                            <span class="menu-item-name"><span class="lang-inline-de active">"BTW"-Burger mit knusprigem Hendl</span><span class="lang-inline-en">"BTW"-Burger with Crispy Chicken</span></span>
-                            <span class="menu-item-price">€ 21</span>
-                        </div>
-                    </div>
-                </div>
-                <div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">
-                            <span class="menu-item-name"><span class="lang-inline-de active">"BTW"-Burger mit Gemüse-Patty</span><span class="lang-inline-en">"BTW"-Burger with Veggie Patty</span>
-                                <span class="vegan-badge">VEGAN</span></span>
-                            <span class="menu-item-price">€ 21</span>
-                        </div>
-                    </div>
-                    <div class="menu-item" style="margin-top:1rem; padding-top:1rem; border-top:1px solid var(--cream-dark);">
-                        <p class="menu-item-name" style="font-style:italic; margin-bottom:0.5rem;"><span class="lang-inline-de active">Wir servieren alle Burger mit Pommes</span><span class="lang-inline-en">All burgers are served with fries</span></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="menu-section">
-            <h3 class="menu-category-title"><span class="lang-inline-de active">Salate</span><span class="lang-inline-en">Salads</span></h3>
-            <div class="menu-columns">
-                <div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">
-                            <span class="menu-item-name">Backhendel-Salat</span>
-                            <span class="menu-item-price">€ 21</span>
-                        </div>
-                        <p class="menu-item-desc"><span class="lang-inline-de active">Blattsalat, Rohkost, Preiselbeer Dressing</span><span class="lang-inline-en">Leaf salad, raw vegetables, cranberry dressing</span></p>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">
-                            <span class="menu-item-name">Kaspressknödel-Salat
-                                <span class="vegan-badge" style="background:var(--green)">VEG</span></span>
-                            <span class="menu-item-price">€ 18</span>
-                        </div>
-                        <p class="menu-item-desc"><span class="lang-inline-de active">Blattsalat, Rohkost, Trüffel Mayo, Hausdressing</span><span class="lang-inline-en">Leaf salad, raw vegetables, truffle mayo, house dressing</span></p>
-                    </div>
-                </div>
-                <div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">
-                            <span class="menu-item-name">"Botenwirt"-Salat</span>
-                            <span class="menu-item-price">€ 20</span>
-                        </div>
-                        <p class="menu-item-desc"><span class="lang-inline-de active">Räucherlachs, Avocado Mash, Erdäpfelrösti, Blattsalat, Rohkost, Hausdressing</span><span class="lang-inline-en">Smoked salmon, avocado mash, potato rösti, leaf salad, raw vegetables, house dressing</span></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="menu-section">
-            <h3 class="menu-category-title">Extra</h3>
-            <div class="menu-columns">
-                <div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">
-                            <span class="menu-item-name"><span class="lang-inline-de active">Trüffelpommes mit Parmesan</span><span class="lang-inline-en">Truffle fries with parmesan</span></span>
-                            <span class="menu-item-price">€ 10</span>
-                        </div>
-                    </div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">
-                            <span class="menu-item-name"><span class="lang-inline-de active">Portion Pommes</span><span class="lang-inline-en">Portion of fries</span></span>
-                            <span class="menu-item-price">€ 8</span>
-                        </div>
-                    </div>
-                </div>
-                <div>
-                    <div class="menu-item">
-                        <div class="menu-item-header">
-                            <span class="menu-item-name"><span class="lang-inline-de active">Gemischter Salat</span><span class="lang-inline-en">Mixed salad</span></span>
-                            <span class="menu-item-price">€ 7</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="menu-section">
-            <div class="menu-note">
-                <strong><span class="lang-inline-de active">Möchten Sie Ihre Hauptspeisen teilen?</span><span class="lang-inline-en">Would you like to share your main course?</span></strong><br>
-                <span class="lang-inline-de active">Wir freuen uns, wenn Sie unsere Speisen gemeinsam genießen möchten. Für das zusätzliche Gedeck sowie unseren Service berechnen wir <strong>5,00 € Servicepauschale</strong>. Kinder bis einschließlich 14 Jahre sind von dieser Gebühr ausgenommen. &nbsp;·&nbsp; Für unser Take-away-Geschirr berechnen wir einen Unkostenbeitrag von <strong>1,00 €</strong>.</span><span class="lang-inline-en">We are happy when you enjoy our dishes together. For the additional cover and service we charge a <strong>€5.00 service fee</strong>. Children up to and including 14 years are exempt. &nbsp;·&nbsp; For take-away packaging we charge a contribution of <strong>€1.00</strong>.</span>
-                <br><br>
-                <em><span class="lang-inline-de active">Gerne informieren wir Sie über Unverträglichkeiten od. Allergien – zögern Sie nicht und fragen Sie bei unserem Team nach.</span><span class="lang-inline-en">We are happy to inform you about intolerances or allergies – please don't hesitate to ask our team.</span></em>
-            </div>
-        </div>
-    </section>
-</div>
-
-<!-- EVENTS -->
-<div class="section-wrapper" id="events" style="display:none;">
-    <section>
-        <h2 class="section-title">Events</h2>
-        <div class="section-divider"></div>
-        <div class="events-grid">
-            <div class="event-card">
-                <h3>Wirtshausmusi</h3>
-                <p>Die Schafhuber Buam</p>
-                <p style="margin-top:0.8rem; font-size:0.78rem; opacity:0.6;"><span class="lang-inline-de active">Traditionelle Volksmusik im Botenwirt</span><span class="lang-inline-en">Traditional folk music at Botenwirt</span></p>
-            </div>
-            <div class="event-card">
-                <h3>Botenwirt Sound</h3>
-                <p>DJ Tony</p>
-                <p style="margin-top:0.8rem; font-size:0.78rem; opacity:0.6;"><span class="lang-inline-de active">Musik & gute Stimmung im Botenwirt</span><span class="lang-inline-en">Music & great vibes at Botenwirt</span></p>
-            </div>
-        </div>
-    </section>
-</div>
-
-<!-- FESTE & FEIERN -->
-<div class="section-wrapper alt">
-    <section>
-        <div class="feste-box">
-            <h2>
-                <span class="lang-inline-de active">Feste feiern im Botenwirt</span>
-                <span class="lang-inline-en">Celebrate at Botenwirt</span>
-            </h2>
-            <p>
-                <span class="lang-inline-de active">Wir bieten euch den perfekten Rahmen für eure Feste und Feiern in Hinterthal. Gerne erstellen wir gemeinsam mit euch ein Konzept für eure Veranstaltung – für einen unvergesslichen Abend oder Tag.</span>
-                <span class="lang-inline-en">We offer the perfect setting for your celebrations in Hinterthal. We are happy to plan a concept together with you for an unforgettable evening or day.</span>
-            </p>
-            <div class="feste-occasions">
-                <span class="feste-tag">
-                    <span class="lang-inline-de active">Weihnachtsfeier</span>
-                    <span class="lang-inline-en">Christmas Party</span>
-                </span>
-                <span class="feste-tag">Brunch</span>
-                <span class="feste-tag">
-                    <span class="lang-inline-de active">Geburtstag</span>
-                    <span class="lang-inline-en">Birthday</span>
-                </span>
-                <span class="feste-tag">
-                    <span class="lang-inline-de active">Hochzeit</span>
-                    <span class="lang-inline-en">Wedding</span>
-                </span>
-                <span class="feste-tag">
-                    <span class="lang-inline-de active">Firmenfeier</span>
-                    <span class="lang-inline-en">Corporate Event</span>
-                </span>
-                <span class="feste-tag">Taufe</span>
-                <span class="feste-tag">Get Together</span>
-                <span class="feste-tag">Empfang</span>
-            </div>
-            <a href="tel:+436766308644" class="cta-button">
-                <span class="lang-inline-de active">Jetzt anfragen</span>
-                <span class="lang-inline-en">Get in touch</span>
-            </a>
-        </div>
-    </section>
-</div>
-
-<!-- KONTAKT -->
-<div class="section-wrapper" id="kontakt">
-    <section>
-        <h2 class="section-title">
-            <span class="lang-inline-de active">Kontakt</span>
-            <span class="lang-inline-en">Contact</span>
-        </h2>
-        <div class="section-divider"></div>
-        <div class="contact-grid">
-            <div class="contact-block">
-                <h3>
-                    <span class="lang-inline-de active">Adresse</span>
-                    <span class="lang-inline-en">Address</span>
-                </h3>
-                <p>Urslaustraße 29<br>5761 Maria Alm / Hinterthal<br>Österreich</p>
-            </div>
-            <div class="contact-block">
-                <h3>
-                    <span class="lang-inline-de active">Telefon &amp; E-Mail</span>
-                    <span class="lang-inline-en">Phone &amp; Email</span>
-                </h3>
-                <p>
-                    <a href="tel:+436766308644">+43 676 63 08 644</a><br>
-                    office.botenwirt  @  gmail.com
-                </p>
-            </div>
-        </div>
-    </section>
-</div>
-
-<!-- FOOTER -->
-<footer>
-    <p>© 2026 Botenwirt · Urslaustraße 29 · 5761 Maria Alm / Hinterthal</p>
-    <p>
-        <span class="lang-inline-de active">Alle Preise inkl. gesetzlicher MwSt. | Änderungen vorbehalten</span>
-        <span class="lang-inline-en">All prices incl. VAT | Subject to change</span>
-    </p>
-    <p style="margin-top:0.8rem; opacity:0.4; font-size:0.72rem;">
-        <span class="lang-inline-de active">Diese Website wurde mit Unterstützung von Künstlicher Intelligenz (KI) erstellt.</span>
-        <span class="lang-inline-en">This website was created with the support of Artificial Intelligence (AI).</span>
-    </p>
-    <div class="footer-links">
-        <button onclick="toggleLegal('impressum')">Impressum</button>
-        <button onclick="toggleLegal('datenschutz')">Datenschutz</button>
-    </div>
-
-    <div class="legal-content" id="impressum">
-        <h3>Impressum</h3>
-        <p><strong>Botenwirt</strong><br>Urslaustraße 29<br>5761 Maria Alm / Hinterthal<br>Österreich</p>
-        <p>Tel: +43 676 63 08 644<br>E-Mail: office.botenwirt [at] gmail.com</p>
-        <p>Unternehmensgegenstand: Gastronomie</p>
-    </div>
-
-    <div class="legal-content" id="datenschutz">
-        <h3>Datenschutzerklärung</h3>
-        <p>Diese Website erhebt keine personenbezogenen Daten. Es werden keine Cookies gesetzt und keine Tracking-Tools verwendet.</p>
-        <p>Für Fragen zum Datenschutz kontaktieren Sie uns unter office.botenwirt [at] gmail.com</p>
-    </div>
-</footer>
-
-<button class="scroll-top" onclick="scrollToTop()">↑</button>
-
-<script>
-    function switchLanguage(lang) {
-        document.querySelectorAll('.lang-de, .lang-en, .lang-inline-de, .lang-inline-en').forEach(el => {
-            el.classList.remove('active');
-        });
-        document.querySelectorAll('.lang-' + lang + ', .lang-inline-' + lang).forEach(el => {
-            el.classList.add('active');
-        });
-        document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-        document.querySelector('[data-lang="' + lang + '"]').classList.add('active');
-    }
-
-    function toggleLegal(id) {
-        const content = document.getElementById(id);
-        content.classList.toggle('active');
-    }
-
-    window.addEventListener('scroll', function() {
-        const btn = document.querySelector('.scroll-top');
-        btn.classList.toggle('visible', window.pageYOffset > 300);
-    });
-
-    function scrollToTop() {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-</script>
-</body>
-</html>
+        <div class="ente-card">
+            <img class="ente-img" width="800" height="482" alt="Illustration der Weihnachtsente mit Rotkraut, Serviettenknödel, Orangen und Maroni-Bratapfel" src="data:image/jpeg;base64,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
